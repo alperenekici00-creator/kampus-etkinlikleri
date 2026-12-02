@@ -4,7 +4,7 @@ workspace:
 
 localResources:
   collections:
-    - ../backend/requests/kampus-api.json
+    - ../backend/requests/Kampüs API
 
 # Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
 
@@ -12,3 +12,4 @@ cloudResources:
   collections:
     ../postman/collections/Kampüs API: 8521a5a8-de7a-429e-afd0-427f7e476fa6
     ../postman/collections/Kampüs API · Sprint 9: 823bca3d-aed8-46b1-9e9d-21e7b284da1b
+    ../backend/requests/Kampüs API: c62b2e8a-8b89-4e7d-928d-d790f93a9c41

@@ -1,32 +1,23 @@
 import express from "express";
-import cors from "cors";
 import eventRoutes from "./routes/event-routes.js";
+import authRoutes from "./routes/auth-routes.js";
 
-const app = express();
+export const app = express();
 
-app.use(cors());
 app.use(express.json());
 
-// Health Check
 app.get("/health", (req, res) => {
-  res.json({
-    status: "ok",
-    time: new Date().toISOString(),
-    student: "2321032033"
-  });
+  res.json({ message: "API is healthy", no: "2321032033" }); 
 });
 
+app.use("/auth", authRoutes);
 app.use("/events", eventRoutes);
 
-// 404 Route Not Found
-app.use((req, res) => {
-  res.status(404).json({ error: { message: "Route not found" } });
+app.use((req, res, next) => {
+  res.status(404).json({ error: { message: "Endpoint not found" } });
 });
 
-// 500 Error Handler
 app.use((err, req, res, next) => {
-  console.error(err.message);
-  res.status(500).json({ error: { message: "Server error" } });
+  console.error(err);
+  res.status(500).json({ error: { message: "Internal server error" } });
 });
-
-export default app;
